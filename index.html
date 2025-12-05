@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Influencer Sign Up</title>
+  <style>
+    :root{
+      --max-width:760px;
+      --accent:#0b78d1;
+      --muted:#666;
+      --bg:#f7f8fa;
+      --card:#ffffff;
+      --danger:#c0392b;
+      --success:#27ae60;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{
+      margin:0;
+      padding:24px;
+      background:linear-gradient(180deg,#eef4fb, #f7f8fa);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+    }
+    .card{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 6px 22px rgba(16,24,40,0.08);
+      padding:24px;
+    }
+    h1{ margin:0 0 8px; font-size:20px; }
+    p.lead{ margin:0 0 18px; color:var(--muted); }
+    form{ display:grid; gap:12px; }
+    .row{ display:flex; gap:12px; }
+    .col{ flex:1; min-width:0; }
+    label{ display:block; font-size:13px; margin-bottom:6px; color:#222; }
+    input[type="text"], input[type="email"], input[type="password"], select{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #e5e7eb;
+      border-radius:8px;
+      font-size:14px;
+      box-sizing:border-box;
+      background:#fff;
+    }
+    input:focus{ outline:2px solid rgba(11,120,209,0.12); border-color:var(--accent); }
+    .hint{ font-size:12px; color:var(--muted); margin-top:4px; }
+    .row-small{ display:flex; gap:8px; align-items:center; }
+    .btn{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:9px;
+      border:0;
+      background:var(--accent);
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .btn:disabled{ opacity:.6; cursor:not-allowed; }
+    .error{ color:var(--danger); font-size:13px; }
+    .success{ color:var(--success); font-size:13px; }
+    .pw-meter{
+      height:8px;
+      border-radius:6px;
+      background:#eee;
+      overflow:hidden;
+      margin-top:6px;
+    }
+    .pw-meter > span{
+      display:block;
+      height:100%;
+      width:0%;
+      transition:width .25s ease;
+    }
+    .controls{ display:flex; gap:8px; align-items:center; }
+    .small{ font-size:13px; color:var(--muted); }
+    .checkbox-row{ display:flex; gap:8px; align-items:center; }
+    @media (max-width:640px){
+      .row{ flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="signupTitle">
+    <h1 id="signupTitle">Influencer Sign Up</h1>
+    <p class="lead">Create an account to manage campaigns, track collaborations and grow your audience.</p>
+
+    <form id="signupForm" novalidate>
+      <div class="row">
+        <div class="col">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name" required />
+        </div>
+        <div class="col">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" placeholder="e.g. @yourname" required />
+        </div>
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required />
+
+      <div class="row">
+        <div class="col">
+          <label for="platform">Primary platform / niche</label>
+          <select id="platform" name="platform" required>
+            <option value="">Select a platform or niche</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>YouTube</option>
+            <option>Fashion</option>
+            <option>Beauty</option>
+            <option>Fitness</option>
+            <option>Gaming</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="col">
+          <label for="profileLink">Profile link (optional)</label>
+          <input type="text" id="profileLink" name="profileLink" placeholder="https://instagram.com/yourprofile" />
+          <div class="hint">A public profile link helps brands verify audience.</div>
+        </div>
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <div style="position:relative;">
+          <input type="password" id="password" name="password" autocomplete="new-password" required />
+          <button type="button" id="togglePw" aria-label="Show password" style="position:absolute;right:8px;top:8px;padding:6px;border-radius:6px;border:0;background:transparent;cursor:pointer;">👁️</button>
+        </div>
+        <div class="row-small">
+          <div class="small">Minimum 8 characters. Use letters & numbers.</div>
+        </div>
+        <div class="pw-meter" aria-hidden="true"><span id="pwBar"></span></div>
+        <div id="pwHint" class="hint"></div>
+      </div>
+
+      <div>
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required />
+        <div id="matchHint" class="hint"></div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="agree" name="agree" />
+        <label for="agree" class="small">I agree to the <a href="#" tabindex="-1">terms</a> and privacy policy.</label>
+      </div>
+
+      <div id="formError" class="error" role="alert" style="display:none;"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+        <button type="submit" id="submitBtn" class="btn">Create account</button>
+        <div id="formSuccess" class="success" style="display:none;">Ready to submit ✓</div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Elements
+    const form = document.getElementById('signupForm');
+    const pw = document.getElementById('password');
+    const cpw = document.getElementById('confirmPassword');
+    const pwBar = document.getElementById('pwBar');
+    const pwHint = document.getElementById('pwHint');
+    const matchHint = document.getElementById('matchHint');
+    const togglePw = document.getElementById('togglePw');
+    const submitBtn = document.getElementById('submitBtn');
+    const formError = document.getElementById('formError');
+    const formSuccess = document.getElementById('formSuccess');
+
+    // Password strength checker (very simple)
+    function pwStrength(s){
+      let score = 0;
+      if (!s) return 0;
+      if (s.length >= 8) score += 1;
+      if (/[A-Z]/.test(s)) score += 1;
+      if (/[0-9]/.test(s)) score += 1;
+      if (/[^A-Za-z0-9]/.test(s)) score += 1;
+      return score; // 0..4
+    }
+
+    function updatePwUI(){
+      const s = pw.value;
+      const score = pwStrength(s);
+      const percent = (score / 4) * 100;
+      pwBar.style.width = percent + '%';
+      // color via inline background (keeps styles minimal)
+      if (score <= 1) pwBar.style.background = '#e74c3c';
+      else if (score === 2) pwBar.style.background = '#f39c12';
+      else if (score === 3) pwBar.style.background = '#2ecc71';
+      else pwBar.style.background = '#27ae60';
+
+      if (!s) {
+        pwHint.textContent = '';
+      } else if (s.length < 8) {
+        pwHint.textContent = 'Too short — make it at least 8 characters.';
+      } else {
+        pwHint.textContent = ['Weak','Fair','Good','Strong'][Math.max(0,score-1)] + ' password';
+      }
+    }
+
+    function updateMatchUI(){
+      if (!cpw.value) {
+        matchHint.textContent = '';
+        return;
+      }
+      if (pw.value === cpw.value) {
+        matchHint.textContent = 'Passwords match ✓';
+        matchHint.style.color = '';
+      } else {
+        matchHint.textContent = 'Passwords do not match';
+        matchHint.style.color = '';
+      }
+    }
+
+    // show/hide password
+    togglePw.addEventListener('click', () => {
+      const type = pw.type === 'password' ? 'text' : 'password';
+      pw.type = type;
+      cpw.type = type;
+      togglePw.textContent = type === 'password' ? '👁️' : '🙈';
+      togglePw.setAttribute('aria-label', type === 'password' ? 'Show password' : 'Hide password');
+    });
+
+    pw.addEventListener('input', () => { updatePwUI(); updateMatchUI(); validateFormState(); });
+    cpw.addEventListener('input', () => { updateMatchUI(); validateFormState(); });
+
+    // Lightweight front-end validation before "submission"
+    function validateFormState(){
+      formError.style.display = 'none';
+      formSuccess.style.display = 'none';
+      let errors = [];
+
+      // required checks
+      if (!form.fullName.value.trim()) errors.push('Full name is required.');
+      if (!form.username.value.trim()) errors.push('Username is required.');
+      if (!form.email.value.trim()) errors.push('Email is required.');
+      // basic email shape
+      const email = form.email.value.trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Enter a valid email address.');
+
+      // password checks
+      if (pw.value.length < 8) errors.push('Password must be at least 8 characters.');
+      if (pw.value !== cpw.value) errors.push('Passwords must match.');
+
+      // agreement
+      if (!form.agree.checked) errors.push('You must agree to the terms and privacy policy.');
+
+      if (errors.length) {
+        submitBtn.disabled = true;
+        formError.textContent = errors[0]; // show the first error
+        formError.style.display = 'block';
+        return false;
+      } else {
+        submitBtn.disabled = false;
+        formError.style.display = 'none';
+        formSuccess.style.display = 'inline';
+        formSuccess.textContent = 'All good — ready to submit ✓';
+        return true;
+      }
+    }
+
+    // prevent actual submission (no backend here). Replace with fetch/AJAX to send to your server.
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formError.style.display = 'none';
+      if (!validateFormState()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      // Example payload
+      const payload = {
+        fullName: form.fullName.value.trim(),
+        username: form.username.value.trim(),
+        email: form.email.value.trim(),
+        platform: form.platform.value,
+        profileLink: form.profileLink.value.trim(),
+        // Do NOT send plaintext password in real apps without using HTTPS and secure handling on server
+      };
+
+      // === Replace this block with real server call (fetch / XMLHttpRequest) ===
+      setTimeout(() => {
+        // simulation of success
+        submitBtn.textContent = 'Create account';
+        submitBtn.disabled = false;
+        alert('Signup simulated — replace with real server call. Payload:\\n' + JSON.stringify(payload, null, 2));
+        form.reset();
+        pwBar.style.width = '0%';
+        pwHint.textContent = '';
+        matchHint.textContent = '';
+        formSuccess.style.display = 'none';
+      }, 700);
+      // =====================================================================
+    });
+
+    // initial validate to set disabled state
+    validateFormState();
+  </script>
+</body>
+</html>
